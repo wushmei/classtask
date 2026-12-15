@@ -175,13 +175,19 @@
                         <p class="text-xs text-slate-500 mt-0.5">點擊座號翻牌領取今日植物 (<span id="checkin-count" class="font-bold text-indigo-600">0</span>/26)</p>
                     </div>
                     <div class="flex flex-col items-end gap-1">
-                        <span id="checkin-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">已截止 (7:50)</span>
-                        <!-- 導師測試/補登開關 -->
-                        <label class="inline-flex items-center cursor-pointer text-[11px] text-slate-400 hover:text-slate-600" title="超過 7:50 後，老師可開啟此開關進行補登或測試">
-                            <input type="checkbox" id="override-time-lock" class="sr-only peer" onchange="updateClockAndLock()">
-                            <div class="w-7 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-indigo-500 mr-1"></div>
-                            <span>老師解鎖</span>
-                        </label>
+                        <span id="checkin-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">已截止 (07:50)</span>
+                        <div class="flex items-center gap-2">
+                            <label class="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-lg border border-indigo-200" title="老師可自訂到校打卡截止時間">
+                                <span>截止</span>
+                                <input type="time" id="cutoff-input-checkin" value="07:50" onchange="updateCutoffTime('checkin', this.value)" class="bg-transparent font-mono font-bold text-[11px] text-indigo-900 focus:outline-none cursor-pointer">
+                            </label>
+                            <!-- 導師測試/補登開關 -->
+                            <label class="inline-flex items-center cursor-pointer text-[11px] text-slate-400 hover:text-slate-600" title="超過截止時間後，老師可開啟此開關進行補登或測試">
+                                <input type="checkbox" id="override-time-lock" class="sr-only peer" onchange="updateClockAndLock()">
+                                <div class="w-7 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-indigo-500 mr-1"></div>
+                                <span>解鎖</span>
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -608,13 +614,19 @@
                         <p class="text-xs text-slate-500 mt-0.5">任務完成請翻牌領取專屬動物 (<span id="task-count" class="font-bold text-emerald-600">0</span>/26)</p>
                     </div>
                     <div class="flex flex-col items-end gap-1">
-                        <span id="task-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">已截止 (8:00)</span>
-                        <!-- 導師測試/補登開關 -->
-                        <label class="inline-flex items-center cursor-pointer text-[11px] text-slate-400 hover:text-slate-600" title="超過 8:00 後，老師可開啟此開關進行補登或測試">
-                            <input type="checkbox" id="override-task-lock" class="sr-only peer" onchange="updateClockAndLock()">
-                            <div class="w-7 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-emerald-500 mr-1"></div>
-                            <span>老師解鎖</span>
-                        </label>
+                        <span id="task-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">已截止 (08:00)</span>
+                        <div class="flex items-center gap-2">
+                            <label class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-lg border border-emerald-200" title="老師可自訂晨光任務打卡截止時間">
+                                <span>截止</span>
+                                <input type="time" id="cutoff-input-task" value="08:00" onchange="updateCutoffTime('task', this.value)" class="bg-transparent font-mono font-bold text-[11px] text-emerald-900 focus:outline-none cursor-pointer">
+                            </label>
+                            <!-- 導師測試/補登開關 -->
+                            <label class="inline-flex items-center cursor-pointer text-[11px] text-slate-400 hover:text-slate-600" title="超過截止時間後，老師可開啟此開關進行補登或測試">
+                                <input type="checkbox" id="override-task-lock" class="sr-only peer" onchange="updateClockAndLock()">
+                                <div class="w-7 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-emerald-500 mr-1"></div>
+                                <span>解鎖</span>
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -1106,9 +1118,25 @@
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">完成潔牙與收桌面請翻牌領取美食 (<span id="lunch-count" class="font-bold text-teal-600">0</span>/26)</p>
                     </div>
-                    <button onclick="resetCards('lunch')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold transition">
-                        全部重置
-                    </button>
+                    <div class="flex flex-col items-end gap-1">
+                        <span id="lunch-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">開放打卡中</span>
+                        <div class="flex items-center gap-2">
+                            <label class="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded-lg border border-teal-200" title="老師可自訂午餐任務打卡截止時間">
+                                <span>截止</span>
+                                <input type="time" id="cutoff-input-lunch" value="12:45" onchange="updateCutoffTime('lunch', this.value)" class="bg-transparent font-mono font-bold text-[11px] text-teal-900 focus:outline-none cursor-pointer">
+                            </label>
+                            <!-- 導師測試/補登開關 -->
+                            <label class="inline-flex items-center cursor-pointer text-[11px] text-slate-400 hover:text-slate-600" title="超過截止時間後，老師可開啟此開關進行補登或測試">
+                                <input type="checkbox" id="override-lunch-lock" class="sr-only peer" onchange="updateClockAndLock()">
+                                <div class="w-7 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-emerald-500 mr-1"></div>
+                                <span>解鎖</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div id="lunch-cutoff-banner" class="mb-3 px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold flex items-center justify-between">
+                    <span>⏰ 12:45 準時截止午餐打卡，請把握時間！</span>
+                    <button onclick="resetCards('lunch')" class="text-teal-700 hover:text-teal-900 underline text-[11px]">全部重置</button>
                 </div>
                 <div id="grid-lunch" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 flex-1 content-start"><div class="flip-card perspective-1000 h-20 sm:h-24 cursor-pointer select-none" id="card-lunch-01">
                     <div class="flip-card-inner shadow-sm hover:shadow-md transition-shadow">
@@ -1749,6 +1777,12 @@
             },
             isCheckinLocked: false,
             isTaskLocked: false,
+            isLunchLocked: false,
+            cutoffTimes: {
+                checkin: '07:50',
+                task: '08:00',
+                lunch: '12:45'
+            },
             zhuyinMode: false,
             handbookFontSize: 24,
             drawCount: 1,
@@ -1880,7 +1914,44 @@
             }
         }
 
+        // 讀取與儲存老師自訂的各區打卡截止時間 (localStorage)
+        function loadCutoffTimes() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('classtask_cutoffs_v1') || '{}');
+                ['checkin', 'task', 'lunch'].forEach(type => {
+                    if (typeof saved[type] === 'string' && /^\d{2}:\d{2}$/.test(saved[type])) {
+                        appState.cutoffTimes[type] = saved[type];
+                    }
+                    const inputEl = document.getElementById(`cutoff-input-${type}`);
+                    if (inputEl) inputEl.value = appState.cutoffTimes[type];
+                });
+            } catch (e) {
+                // 忽略本機儲存讀取錯誤
+            }
+        }
+
+        function updateCutoffTime(type, value) {
+            if (!value || !/^\d{2}:\d{2}$/.test(value)) return;
+            appState.cutoffTimes[type] = value;
+            try {
+                localStorage.setItem('classtask_cutoffs_v1', JSON.stringify(appState.cutoffTimes));
+            } catch (e) {
+                // 忽略本機儲存寫入錯誤
+            }
+            updateClockAndLock();
+            const names = { checkin: '到校打卡', task: '晨光任務打卡', lunch: '午餐任務打卡' };
+            showToast(`已將${names[type]}截止時間設為 ${value}`, '⏰');
+        }
+
+        function isPastCutoff(hours, minutes, hhmm) {
+            if (!hhmm || !hhmm.includes(':')) return false;
+            const [ch, cm] = hhmm.split(':').map(Number);
+            if (isNaN(ch) || isNaN(cm)) return false;
+            return (hours * 60 + minutes) >= (ch * 60 + cm);
+        }
+
         window.onload = function() {
+            loadCutoffTimes();
             initAnalogClockMarks();
             renderLunchTasks();
             updateDateDisplay();
@@ -1978,46 +2049,73 @@
             // 檢查午餐任務狀態（進行中亮綠燈、結束前5秒紅色閃爍+警示音樂）
             updateLunchTasksStatus(hours, minutes, seconds);
 
-            // 1. 判斷到校打卡是否超過 7:50
-            const isPast750 = (hours > 7) || (hours === 7 && minutes >= 50);
+            // 1. 判斷到校打卡是否超過老師設定的截止時間
+            const checkinCutoff = appState.cutoffTimes.checkin || '07:50';
+            const isPastCheckin = isPastCutoff(hours, minutes, checkinCutoff);
             const teacherOverrideCheckin = document.getElementById('override-time-lock').checked;
 
             const badge = document.getElementById('checkin-status-badge');
             const banner = document.getElementById('cutoff-banner');
 
-            if (isPast750 && !teacherOverrideCheckin) {
+            if (isPastCheckin && !teacherOverrideCheckin) {
                 appState.isCheckinLocked = true;
-                badge.textContent = '已截止 (7:50)';
+                badge.textContent = `已截止 (${checkinCutoff})`;
                 badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
-                banner.innerHTML = '<span>🔒 已超過 7:50 到校時間，無法自行打卡。</span>';
-                banner.className = 'mb-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between';
+                banner.innerHTML = `<span>🔒 已超過 ${checkinCutoff} 到校時間，無法自行打卡。</span><button onclick="resetCards('checkin')" class="text-rose-700 hover:text-rose-900 underline text-[11px] shrink-0">重置</button>`;
+                banner.className = 'mb-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2';
             } else {
                 appState.isCheckinLocked = false;
-                badge.textContent = teacherOverrideCheckin && isPast750 ? '老師解鎖中' : '開放打卡中';
+                badge.textContent = teacherOverrideCheckin && isPastCheckin ? '老師解鎖中' : '開放打卡中';
                 badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
-                banner.innerHTML = `<span>⏰ 7:50 準時截止打卡，請把握時間！</span><button onclick="resetCards('checkin')" class="text-amber-600 hover:text-amber-900 underline text-[11px]">重置</button>`;
-                banner.className = 'mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold flex items-center justify-between';
+                banner.innerHTML = `<span>⏰ ${checkinCutoff} 準時截止打卡，請把握時間！</span><button onclick="resetCards('checkin')" class="text-amber-600 hover:text-amber-900 underline text-[11px] shrink-0">重置</button>`;
+                banner.className = 'mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold flex items-center justify-between gap-2';
             }
 
-            // 2. 判斷晨光任務是否超過 8:00
-            const isPast800 = (hours >= 8);
+            // 2. 判斷晨光任務是否超過老師設定的截止時間
+            const taskCutoff = appState.cutoffTimes.task || '08:00';
+            const isPastTask = isPastCutoff(hours, minutes, taskCutoff);
             const teacherOverrideTask = document.getElementById('override-task-lock').checked;
 
             const taskBadge = document.getElementById('task-status-badge');
             const taskBanner = document.getElementById('task-cutoff-banner');
 
-            if (isPast800 && !teacherOverrideTask) {
+            if (isPastTask && !teacherOverrideTask) {
                 appState.isTaskLocked = true;
-                taskBadge.textContent = '已截止 (8:00)';
+                taskBadge.textContent = `已截止 (${taskCutoff})`;
                 taskBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
-                taskBanner.innerHTML = '<span>🔒 已超過 8:00 晨光時間，無法自行打卡。</span>';
-                taskBanner.className = 'mb-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between';
+                taskBanner.innerHTML = `<span>🔒 已超過 ${taskCutoff} 晨光時間，無法自行打卡。</span><button onclick="resetCards('task')" class="text-rose-700 hover:text-rose-900 underline text-[11px] shrink-0">重置</button>`;
+                taskBanner.className = 'mb-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2';
             } else {
                 appState.isTaskLocked = false;
-                taskBadge.textContent = teacherOverrideTask && isPast800 ? '老師解鎖中' : '開放打卡中';
+                taskBadge.textContent = teacherOverrideTask && isPastTask ? '老師解鎖中' : '開放打卡中';
                 taskBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
-                taskBanner.innerHTML = `<span>⏰ 8:00 準時截止任務打卡，加油！</span><button onclick="resetCards('task')" class="text-emerald-700 hover:text-emerald-950 underline text-[11px]">重置</button>`;
-                taskBanner.className = 'mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-between';
+                taskBanner.innerHTML = `<span>⏰ ${taskCutoff} 準時截止任務打卡，加油！</span><button onclick="resetCards('task')" class="text-emerald-700 hover:text-emerald-950 underline text-[11px] shrink-0">重置</button>`;
+                taskBanner.className = 'mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-between gap-2';
+            }
+
+            // 3. 判斷午餐任務打卡是否超過老師設定的截止時間
+            const lunchCutoff = appState.cutoffTimes.lunch || '12:45';
+            const isPastLunch = isPastCutoff(hours, minutes, lunchCutoff);
+            const lunchOverrideEl = document.getElementById('override-lunch-lock');
+            const teacherOverrideLunch = lunchOverrideEl ? lunchOverrideEl.checked : false;
+
+            const lunchBadge = document.getElementById('lunch-status-badge');
+            const lunchBanner = document.getElementById('lunch-cutoff-banner');
+
+            if (lunchBadge && lunchBanner) {
+                if (isPastLunch && !teacherOverrideLunch) {
+                    appState.isLunchLocked = true;
+                    lunchBadge.textContent = `已截止 (${lunchCutoff})`;
+                    lunchBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
+                    lunchBanner.innerHTML = `<span>🔒 已超過 ${lunchCutoff} 午餐打卡時間，無法自行打卡。</span><button onclick="resetCards('lunch')" class="text-rose-700 hover:text-rose-900 underline text-[11px] shrink-0">全部重置</button>`;
+                    lunchBanner.className = 'mb-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-between gap-2';
+                } else {
+                    appState.isLunchLocked = false;
+                    lunchBadge.textContent = teacherOverrideLunch && isPastLunch ? '老師解鎖中' : '開放打卡中';
+                    lunchBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+                    lunchBanner.innerHTML = `<span>⏰ ${lunchCutoff} 準時截止午餐打卡，請把握時間！</span><button onclick="resetCards('lunch')" class="text-teal-700 hover:text-teal-900 underline text-[11px] shrink-0">全部重置</button>`;
+                    lunchBanner.className = 'mb-3 px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold flex items-center justify-between gap-2';
+                }
             }
         }
 
@@ -2087,17 +2185,24 @@
         }
 
         function handleCardFlip(type, seat, iconPool) {
-            // 若為到校打卡，檢查 7:50 時間限制
+            // 若為到校打卡，檢查老師設定的截止時間限制
             if (type === 'checkin' && appState.isCheckinLocked) {
                 playTone(220, 'sawtooth', 0.2);
-                showToast(`已超過 7:50，${seat} 號無法自行打卡囉！請找老師補登。`, '⏰');
+                showToast(`已超過 ${appState.cutoffTimes.checkin}，${seat} 號無法自行打卡囉！請找老師補登。`, '⏰');
                 return;
             }
 
-            // 若為晨光任務打卡，檢查 8:00 時間限制
+            // 若為晨光任務打卡，檢查老師設定的截止時間限制
             if (type === 'task' && appState.isTaskLocked) {
                 playTone(220, 'sawtooth', 0.2);
-                showToast(`已超過 8:00，${seat} 號無法自行打卡囉！請找老師補登。`, '⏰');
+                showToast(`已超過 ${appState.cutoffTimes.task}，${seat} 號無法自行打卡囉！請找老師補登。`, '⏰');
+                return;
+            }
+
+            // 若為午餐任務打卡，檢查老師設定的截止時間限制
+            if (type === 'lunch' && appState.isLunchLocked) {
+                playTone(220, 'sawtooth', 0.2);
+                showToast(`已超過 ${appState.cutoffTimes.lunch}，${seat} 號無法自行打卡囉！請找老師補登。`, '⏰');
                 return;
             }
 
